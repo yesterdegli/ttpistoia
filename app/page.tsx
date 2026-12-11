@@ -9,7 +9,10 @@ import {
 } from "@/lib/content/home";
 import { NEWS_SECTION_ENABLED } from "@/lib/site";
 import { categories } from "@/lib/content/campionati";
-import { getClubStandingPosition } from "@/lib/campionati-utils";
+import {
+  FITET_STANDINGS_REVALIDATE_SECONDS,
+  fetchClubStandingPosition,
+} from "@/lib/fitet-standing-position";
 import { ChampionshipCard } from "@/components/content/ChampionshipCard";
 import { CtaPanel } from "@/components/content/CtaPanel";
 import { HomeVideoBand } from "@/components/content/HomeVideoBand";
@@ -26,7 +29,12 @@ import { buildPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = buildPageMetadata(homeMeta);
 
-export default function HomePage() {
+export const revalidate = FITET_STANDINGS_REVALIDATE_SECONDS;
+
+export default async function HomePage() {
+  const positions = await Promise.all(
+    categories.map((cat) => fetchClubStandingPosition(cat.camId)),
+  );
   return (
     <>
       <HomeHero />
@@ -69,11 +77,11 @@ export default function HomePage() {
           Campionati FITeT
         </SectionHeading>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 xl:grid-cols-3">
-          {categories.map((cat) => (
+          {categories.map((cat, index) => (
             <ChampionshipCard
               key={cat.code}
               code={cat.code}
-              position={getClubStandingPosition(cat.standings)}
+              position={positions[index] ?? null}
             />
           ))}
         </div>

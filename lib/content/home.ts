@@ -49,6 +49,8 @@ export const homeAbout = {
   title: "Chi siamo",
   text: "Fondato nel 1992, il TT Pistoia asd è cresciuto da un unico tavolo in un salone parrocchiale fino a diventare uno dei club amatoriali più attivi della regione — allenando i giovani, organizzando campionati competitivi e accogliendo chiunque voglia semplicemente giocare per divertimento.",
   link: { href: "/storia", label: "Scopri la nostra storia" },
+  imageSrc: "/assets/brand/logo-header.svg",
+  imageAlt: "Logo TT Pistoia asd",
 } as const;
 
 export const homeVideo = {
