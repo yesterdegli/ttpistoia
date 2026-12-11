@@ -87,6 +87,9 @@ export function buildSiteMetadata(): Metadata {
     },
     description: SITE_DESCRIPTION,
     applicationName: SITE.name,
+    verification: {
+      google: "k5U6jZWHA85ZDlQ7tZVy_55mDH0sxU9cSHaqYtuWra0",
+    },
     robots: allowIndex
       ? {
           index: true,
