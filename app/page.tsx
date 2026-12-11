@@ -9,10 +9,7 @@ import {
 } from "@/lib/content/home";
 import { NEWS_SECTION_ENABLED } from "@/lib/site";
 import { categories } from "@/lib/content/campionati";
-import {
-  FITET_STANDINGS_REVALIDATE_SECONDS,
-  fetchClubStandingPosition,
-} from "@/lib/fitet-standing-position";
+import { fetchClubStandingPosition } from "@/lib/fitet-standing-position";
 import { ChampionshipCard } from "@/components/content/ChampionshipCard";
 import { CtaPanel } from "@/components/content/CtaPanel";
 import { HomeVideoBand } from "@/components/content/HomeVideoBand";
@@ -29,7 +26,7 @@ import { buildPageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = buildPageMetadata(homeMeta);
 
-export const revalidate = FITET_STANDINGS_REVALIDATE_SECONDS;
+export const revalidate = 1800;
 
 export default async function HomePage() {
   const positions = await Promise.all(
