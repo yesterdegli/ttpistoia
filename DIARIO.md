@@ -41,7 +41,7 @@ Aggiornato: **14 ottobre 2026**.
 
 **Deploy:** sito su **Netlify** collegato a GitHub (`yesterdegli/ttpistoia`); runtime Next.js; `netlify.toml` con `publish = ".next"` e plugin `@netlify/plugin-nextjs`.
 
-**Preview brand (non in repo):** palette alternativa e orso hero alternativo attivabili con env `NEXT_PUBLIC_BRAND_PALETTE=alt` e `NEXT_PUBLIC_HERO_BEAR=alt` (locale `.env.local` o variabili Netlify + redeploy). Rollback: `default` o variabile assente. Vedi `STYLEGUIDE.md` §1.1b–c.
+**Colori:** un’unica palette, grigio `#2f3347` e bordeaux `#552929` (`app/brand-tokens.css`). L’orso hero alternativo resta un’opzione a parte: `NEXT_PUBLIC_HERO_BEAR=alt` (STYLEGUIDE §1.1b).
 
 ### Componenti condivisi
 
@@ -55,7 +55,7 @@ Layout globale: `body` flex column + `main` flex-1 → footer appoggiato al fond
 
 Cookie: banner + `CookieConsentRoot`; mappe condizionate per sede (`ContactVenueMap` / consenso).
 
-Brand: `app/brand-tokens.css` + `data-brand-palette` in `layout.tsx` (`lib/brand-palette.ts`).
+Brand: `app/brand-tokens.css` (unica palette). Orso hero: `lib/hero-bear.ts`.
 
 ---
 
@@ -361,10 +361,9 @@ Motivo: su telefono `object-cover` tagliava troppo ai lati con banda troppo alta
 - **Footer** (`SITE.hours` in `lib/site.ts`): riassunto entrambe le sedi.
 - **JSON-LD** (`lib/site-seo.ts`): due `SportsActivityLocation` con `openingHoursSpecification` da `contactVenues`.
 
-#### Palette colori alternativa
-- Token CSS in **`app/brand-tokens.css`**: default (blu/rosso ufficiale) vs `html[data-brand-palette="alt"]` (#2f3347 / #552929).
-- Toggle: **`NEXT_PUBLIC_BRAND_PALETTE`** → `resolveBrandPalette()` in `app/layout.tsx`.
-- Tailwind/globals usano variabili CSS per gradienti, hero, glow, pattern.
+#### Palette colori
+- Token CSS in **`app/brand-tokens.css`**. Tailwind e globals usano quelle variabili per gradienti, hero, glow e pattern.
+- L’11 dicembre 2026 la seconda palette (blu/rosso) e l’interruttore `NEXT_PUBLIC_BRAND_PALETTE` sono stati tolti. Restano solo grigio `#2f3347` e bordeaux `#552929`.
 
 #### Orso hero alternativo
 - Asset: **`public/assets/logo-hero.svg`** (presenter) e **`logo-hero-alt.svg`** (da upload club).
@@ -385,7 +384,7 @@ Motivo: su telefono `object-cover` tagliava troppo ai lati con banda troppo alta
 - **Dev:** `scripts/dev.mjs` pulisce `.next/cache` e `.next/static` **ad ogni** `npm run dev` (non solo se kill porta 3000).
 - **Spacing:** padding sezioni (`SectionContainer`, home campionati/chi siamo) leggermente aumentato.
 
-**Netlify — far vedere palette/orso ai colleghi:** impostare in Environment variables `NEXT_PUBLIC_BRAND_PALETTE=alt` (e opz. `NEXT_PUBLIC_HERO_BEAR=alt`), poi **redeploy** (build-time).
+**Netlify — orso hero:** se serve la variante alternativa, `NEXT_PUBLIC_HERO_BEAR=alt` e redeploy. I colori non hanno più una variabile.
 
 ---
 
@@ -515,9 +514,9 @@ public/assets/
   video/palestra.mp4      # Banda video home (~1.2 MB — committare per Netlify)
   brand/logo-header.svg
 netlify.toml              # Node 20, publish .next, plugin Next.js
-.env.example              # SITE_URL, ALLOW_INDEX, BRAND_PALETTE, HERO_BEAR (opz.)
-app/brand-tokens.css      # Palette default / alt (CSS variables)
-lib/brand-palette.ts · lib/hero-bear.ts
+.env.example              # SITE_URL, ALLOW_INDEX, HERO_BEAR (opz.)
+app/brand-tokens.css      # Unica palette (grigio / bordeaux)
+lib/hero-bear.ts
 lib/content/contatti.ts   # contactVenues (2 sedi)
 lib/legacy-redirects.ts · lib/page-metadata.ts
 public/assets/logo-hero.svg · logo-hero-alt.svg
@@ -542,8 +541,8 @@ HANDOFF.md · STYLEGUIDE.md · DIARIO.md
 8. Push su GitHub Desktop dopo ogni modifica → deploy automatico Netlify.
 9. **News:** riattivare con `NEWS_SECTION_ENABLED = true` quando pronti.
 10. **FITeT:** a ogni stagione aggiornare CAM/ANNO in `lib/content/campionati.ts`.
-11. **Go-live:** dominio, `ALLOW_INDEX=true`, rimuovere env palette/orso **alt** su produzione se si resta su colori ufficiali.
-12. **Preview brand:** per staging Netlify, env `NEXT_PUBLIC_BRAND_PALETTE=alt` (+ opz. `HERO_BEAR=alt`) e redeploy.
+11. **Go-live:** dominio e `ALLOW_INDEX=true`. I colori non dipendono più da una variabile: su Netlify si può cancellare `NEXT_PUBLIC_BRAND_PALETTE`.
+12. **Orso hero:** se in produzione deve restare l’orso alternativo, tenere `NEXT_PUBLIC_HERO_BEAR=alt`.
 
 ---
 

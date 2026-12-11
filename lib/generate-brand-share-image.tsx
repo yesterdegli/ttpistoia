@@ -57,7 +57,7 @@ export async function generateBrandShareImage({
               marginTop: Math.round(logoSize * 0.12),
               fontSize: titleSize,
               fontWeight: 700,
-              color: "#01017b",
+              color: "#2f3347",
               letterSpacing: "-0.02em",
             }}
           >

@@ -26,7 +26,7 @@ export function HomeVideoBand({
         className="pointer-events-none absolute inset-0 z-[1]"
         aria-hidden
       >
-        <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(229,13,34,0.52)_0%,rgba(140,10,25,0.44)_22%,rgba(10,10,143,0.5)_58%,rgba(1,1,123,0.54)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(115deg,rgb(var(--brand-red-rgb)/0.52)_0%,rgb(var(--brand-red-rgb)/0.44)_22%,rgb(var(--brand-blue-rgb)/0.5)_58%,rgb(var(--brand-blue-rgb)/0.54)_100%)]" />
         <div className="absolute inset-0 bg-black/22" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.5)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.08)_50%,rgba(0,0,0,0.28)_100%)]" />

@@ -13,25 +13,13 @@ Regola generale: **non introdurre colori, font, raggi o ombre non elencati in qu
 
 | Nome | HEX | Uso |
 |---|---|---|
-| Blu sociale | `#01017b` | Footer, testo enfatico, titoli su fondo chiaro, testate tabella |
-| Blu chiaro | `#0a0a8f` | **solo** come stop intermedio del gradiente |
-| Bordeaux | `#8c0a19` | **solo** come stop intermedio del gradiente |
-| Rosso sociale | `#e50d22` | Accento: filetti, badge, bordi social, sottolineature titolo |
+| Grigio sociale | `#2f3347` | Footer, testo enfatico, titoli su fondo chiaro, testate tabella |
+| Grigio chiaro | `#343a52` | **solo** come stop intermedio del gradiente |
+| Bordeaux | `#552929` | Accento: filetti, badge, bordi social, sottolineature titolo, stop del gradiente |
 
-### 1.1b Palette alternativa
+Unica palette, in `app/brand-tokens.css`. Non esiste una seconda combinazione di colori.
 
-| Nome | HEX | Uso in palette alt |
-|---|---|---|
-| Blu alternativo | `#2f3347` | Blu sociale (`#343a52` stop chiaro nei gradienti) |
-| Rosso alternativo | `#552929` | Rosso sociale, bordeaux, testo gradiente e accenti rossi |
-
-**File:** `app/brand-tokens.css` (`html[data-brand-palette="alt"]`), riferimento in `lib/brand-palette.ts`.
-
-**Attivare:** `NEXT_PUBLIC_BRAND_PALETTE=alt` (locale o Netlify), poi riavvio dev / redeploy.
-
-**Rollback:** variabile assente o `NEXT_PUBLIC_BRAND_PALETTE=default`.
-
-### 1.1c Orso hero alternativo
+### 1.1b Orso hero alternativo
 
 | Variante | File | Note |
 |---|---|---|
@@ -80,14 +68,14 @@ Il gradiente blu→rosso è l'elemento identitario del sito. Tre varianti, **da 
 ### 2.1 Gradiente fondo (115°)
 Hero, sezioni piene, pulsanti primari, badge numerati, testate tabella.
 ```css
-background: linear-gradient(115deg, #01017b 0%, #0a0a8f 45%, #8c0a19 82%, #e50d22 100%);
+background: linear-gradient(115deg, #2f3347 0%, #343a52 45%, #552929 82%, #552929 100%);
 ```
 Negli hero l'angolo di partenza è `42%` invece di `45%` e l'`80%` invece di `82%`.
 
 ### 2.2 Gradiente testo (100°)
 **Tutti** i titoli su fondo bianco o grigio, e **ogni** elemento cliccabile (link di testo, frecce, titoli accordion, titoli card).
 ```css
-background: linear-gradient(100deg, #01017b 0%, #0a0a8f 45%, #c00c1e 88%, #e50d22 100%);
+background: linear-gradient(100deg, #2f3347 0%, #343a52 45%, #552929 88%, #552929 100%);
 -webkit-background-clip: text;
 background-clip: text;
 -webkit-text-fill-color: transparent;
@@ -98,13 +86,13 @@ color: transparent;
 Card con fotografia poste su fondo grigio: ombra blu a sinistra, rossa a destra.
 ```css
 box-shadow:
-  -10px 12px 26px -8px rgba(1,1,123,.42),
-   10px 12px 26px -8px rgba(229,13,34,.34),
+  -10px 12px 26px -8px rgba(47,51,71,.42),
+   10px 12px 26px -8px rgba(85,41,41,.34),
    0 2px 8px rgba(0,0,0,.06);
 /* hover */
 box-shadow:
-  -14px 18px 34px -8px rgba(1,1,123,.50),
-   14px 18px 34px -8px rgba(229,13,34,.42),
+  -14px 18px 34px -8px rgba(47,51,71,.50),
+   14px 18px 34px -8px rgba(85,41,41,.42),
    0 3px 10px rgba(0,0,0,.07);
 ```
 
@@ -137,11 +125,11 @@ Due font Google, nessun altro.
 | Testo editoriale | `font: 400 18px/1.85 'Manrope'; color: #26282d; text-wrap: pretty` | Articoli, racconto stagioni |
 | Testo corrente | `font: 400 16px/1.75 'Manrope'; color: #4a4d53` | Introduzioni, paragrafi di sezione |
 | Testo commi regolamento | `font: 400 16px/1.75 'Manrope'; color: #33363b` — sotto-commi 15px `#4a4d53` | |
-| Etichetta / occhiello | `font: 700 11–12px 'Manrope'; text-transform: uppercase; letter-spacing: .06–.08em; color: #01017b` | |
+| Etichetta / occhiello | `font: 700 11–12px 'Manrope'; text-transform: uppercase; letter-spacing: .06–.08em; color: #2f3347` | |
 | Voce di menu | `font: 600 18px 'Archivo'; letter-spacing: -.005em; text-transform: capitalize; color: #6b7078` | Pagina attiva e hover: gradiente testo. 20px nel drawer mobile |
 | Didascalia / metadato | `font: 400–500 12–13px 'Manrope'; color: #8a8f98` | |
 | Numero statistica | `font: 700 38px 'Archivo'; letter-spacing: -.02em` + gradiente testo | Card dato |
-| Citazione | `font: 600 20px/1.6 'Archivo'; letter-spacing: -.01em; color: #01017b` | Con `border-left: 4px solid #e50d22` |
+| Citazione | `font: 600 20px/1.6 'Archivo'; letter-spacing: -.01em; color: #2f3347` | Con `border-left: 4px solid #552929` |
 
 Su ogni blocco di testo lungo: `text-wrap: pretty`.
 
@@ -153,20 +141,20 @@ Tutto ciò che è cliccabile porta il gradiente. **Unica eccezione:** dentro una
 
 ### 4.1 Primario
 ```css
-background: linear-gradient(115deg,#01017b 0%,#0a0a8f 45%,#8c0a19 82%,#e50d22 100%);
+background: linear-gradient(115deg,#2f3347 0%,#343a52 45%,#552929 82%,#552929 100%);
 color: #fff;
 font: 700 14px 'Manrope';
 letter-spacing: .03em;
 text-transform: uppercase;
 padding: 15px 30px;
 border-radius: 999px;
-box-shadow: 0 8px 22px rgba(1,1,123,.25);
+box-shadow: 0 8px 22px rgba(47,51,71,.25);
 ```
 
 ### 4.2 Secondario
 ```css
-border: 1.5px solid #01017b;
-color: #01017b;
+border: 1.5px solid #2f3347;
+color: #2f3347;
 font: 700 14px 'Manrope';
 letter-spacing: .03em;
 text-transform: uppercase;
@@ -175,7 +163,7 @@ border-radius: 999px;
 ```
 
 ### 4.3 Su fondo gradiente
-- primario: `background:#fff; color:#01017b`
+- primario: `background:#fff; color:#2f3347`
 - secondario: `border:1.5px solid rgba(255,255,255,.7); color:#fff`
 
 ### 4.4 Link di testo
@@ -195,8 +183,8 @@ Chiuso sempre da `→` (`&rarr;`).
 - inattivo: `background:#fff`, `border:1px solid #dfe2e8`, `color:#4a4d53`, `font:500 13px`
 
 ### 4.7 Badge
-- rosso: `background:#e50d22; color:#fff; font:700 11px 'Manrope'; text-transform:uppercase; letter-spacing:.06em; padding:5px 10px; border-radius:999px`
-- chiaro (su gradiente): `background:#fff; color:#01017b`
+- rosso: `background:#552929; color:#fff; font:700 11px 'Manrope'; text-transform:uppercase; letter-spacing:.06em; padding:5px 10px; border-radius:999px`
+- chiaro (su gradiente): `background:#fff; color:#2f3347`
 
 ### 4.8 Link generici
 ```css
@@ -215,7 +203,7 @@ a:hover { opacity: .72 }
 | Card foto su grigio | raggio 18px + **alone bicolore** §2.3 |
 | Card dato | `padding:24px; border-radius:18px; background:#f4f5f7`, nessuna ombra |
 | Pannello CTA | `padding:40–44px; border-radius:24px; background:#f4f5f7` |
-| Box nota | `padding:20px 22px; border-radius:14px; background:#f7f8fa; border-left:4px solid #e50d22` |
+| Box nota | `padding:20px 22px; border-radius:14px; background:#f7f8fa; border-left:4px solid #552929` |
 | Immagine grande | `border-radius:22px; box-shadow:0 12px 38px rgba(0,0,0,.18)` |
 
 **Raggi:** `999px` pillole · `14px` elementi piccoli · `16px` contenitore tabelle · `18px` card · `22px` immagini grandi e card in evidenza · `24px` pannelli.
@@ -279,7 +267,7 @@ Tre tipi, da alternare per dare ritmo. **Mai due sezioni a gradiente consecutive
 |---|---|
 | `mobile-nav.js` | Drawer di navigazione sotto 900px (§7.1). Va incluso in `<head>` di **ogni** pagina |
 | `assets/logo-header.png` | Logo dell'header |
-| `assets/logo-hero.svg` / `logo-hero-alt.svg` | Filigrana hero home (toggle §1.1c) |
+| `assets/logo-hero.svg` / `logo-hero-alt.svg` | Filigrana hero home (toggle §1.1b) |
 
 ### Header
 ```
@@ -309,7 +297,7 @@ re-render della pagina tramite `MutationObserver`. Nessuna modifica al markup de
             align-items:center;justify-content:center;background:none;border:0;
             padding:0;cursor:pointer;position:relative;z-index:70}
   .mnav-btn span{display:block;width:24px;height:2.5px;border-radius:2px;
-                 background:linear-gradient(100deg,#01017b 0%,#c00c1e 100%);
+                 background:linear-gradient(100deg,#2f3347 0%,#552929 100%);
                  transition:transform .25s ease,opacity .18s ease}
   /* aperto → diventa una × */
   html.mnav-open .mnav-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
@@ -389,11 +377,11 @@ Sotto 640px, con la filigrana dietro il testo, il velo diagonale va rinforzato:
 
 ### Footer
 ```
-background: #01017b; color: #fff
-filetto superiore 4px: linear-gradient(90deg,#e50d22 0 30%,rgba(255,255,255,.25) 30% 32%,transparent 32%)
+background: #2f3347; color: #fff
+filetto superiore 4px: linear-gradient(90deg,#552929 0 30%,rgba(255,255,255,.25) 30% 32%,transparent 32%)
 griglia 1.3fr 1fr 1fr, gap 32px, padding 48px 40px → colonna singola sotto 900px
 testo rgba(255,255,255,.75); riga copyright rgba(255,255,255,.55) con border-top rgba(255,255,255,.15)
-social: cerchi 34px, background #e50d22
+social: cerchi 34px, background #552929
 ```
 
 ---
@@ -404,7 +392,7 @@ social: cerchi 34px, background #e50d22
 ```
 wrapper: border-radius:16px; overflow-x:auto; box-shadow:0 4px 16px rgba(0,0,0,.06)
 table:   border-collapse:collapse; width:100%; min-width:520px
-testata: background:#01017b; th font:700 12px 'Manrope'; color:#fff; uppercase; letter-spacing:.04em; padding:10px 12px
+testata: background:#2f3347; th font:700 12px 'Manrope'; color:#fff; uppercase; letter-spacing:.04em; padding:10px 12px
 righe:   alternate #fff / #f7f8fa; border-bottom:1px solid #eee
 celle:   padding:10px 12px; font:500 13px 'Manrope'; color:#333 (secondarie 400 13px #666)
 ```
@@ -413,7 +401,7 @@ celle:   padding:10px 12px; font:500 13px 'Manrope'; color:#333 (secondarie 400 
 ```
 wrapper: border-radius:16px; overflow-x:auto; border:1px solid #cfd4da; box-shadow:0 4px 16px rgba(0,0,0,.06)
 table:   border-collapse:collapse; width:100%; min-width:720px
-caption: <th colspan=14> background:#01017b; color:#fff; font:700 13px 'Manrope'; letter-spacing:.06em; centrato
+caption: <th colspan=14> background:#2f3347; color:#fff; font:700 13px 'Manrope'; letter-spacing:.06em; centrato
 testata: background:#dfe3ea; th font:700 11px 'Manrope'; color:#222; border:1px solid #b8bfc8; padding:6px 8px
 celle:   border:1px solid #b8bfc8; padding:5px 8px; font:500 12px 'Manrope'; centrate (nome squadra a sinistra, 700)
 colonne: Soc. · SQUADRA · Punti · ID · IV · IPa · IP · PaV · PaP · SV · SP · PV · PP · Pe
@@ -433,7 +421,7 @@ Le tabelle **non** vanno riprogettate: replicano il formato ufficiale federale, 
 - Selettore "pillole anni" sticky in alto, scorribile in orizzontale, salta e apre la stagione
 - Testo a colonna unica a piena larghezza, nessuna altezza fissa né troncamento forzato
 - Galleria: masonry scorribile con frecce, didascalie visibili sotto ogni foto, assente se la stagione non ha foto
-- Etichette galleria ("Fotografie della stagione", "Trascina o usa le frecce") in blu `#01017b`
+- Etichette galleria ("Fotografie della stagione", "Trascina o usa le frecce") in blu `#2f3347`
 
 ### 9.2 Indice laterale (Regole, Style guide)
 `position:sticky; top:110px; padding:24px; border-radius:18px; background:#f4f5f7`; voci `font:500 13.5px 'Manrope'; color:#5a5e65`, gradiente testo su hover; numerazione `font:700 12px; color:#a6abb3`. Sotto 900px diventa statico con `order:-1`.

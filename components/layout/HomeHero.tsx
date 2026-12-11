@@ -37,7 +37,7 @@ export function HomeHero() {
             </h1>
             <ButtonPrimary
               href="/contatti"
-              className="!bg-red !px-[34px] !py-[17px] !tracking-[0.04em] !shadow-[0_10px_28px_rgba(229,13,34,0.4)]"
+              className="!bg-red !px-[34px] !py-[17px] !tracking-[0.04em] !shadow-[0_10px_28px_rgb(var(--brand-red-rgb)/0.4)]"
             >
               Prenota una prova gratuita
             </ButtonPrimary>
@@ -62,7 +62,7 @@ export function HomeHero() {
 
             <ButtonPrimary
               href="/contatti"
-              className="mt-10 !bg-red !px-[clamp(1.25rem,5vw,1.75rem)] !py-[clamp(0.75rem,2.5vw,0.875rem)] !text-[clamp(0.75rem,3.2vw,0.8125rem)] !tracking-[0.04em] !shadow-[0_10px_28px_rgba(229,13,34,0.4)]"
+              className="mt-10 !bg-red !px-[clamp(1.25rem,5vw,1.75rem)] !py-[clamp(0.75rem,2.5vw,0.875rem)] !text-[clamp(0.75rem,3.2vw,0.8125rem)] !tracking-[0.04em] !shadow-[0_10px_28px_rgb(var(--brand-red-rgb)/0.4)]"
             >
               Prenota una prova gratuita
             </ButtonPrimary>

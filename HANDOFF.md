@@ -19,8 +19,8 @@ Add to `tailwind.config.ts` so the guide's tokens exist as utilities. Names used
 theme: {
   extend: {
     colors: {
-      blue:   { DEFAULT: '#01017b', light: '#0a0a8f' },   // club blue
-      red:    { DEFAULT: '#e50d22', deep: '#8c0a19', text: '#c00c1e' },
+      blue:   { DEFAULT: '#2f3347', light: '#343a52' },
+      red:    { DEFAULT: '#552929', deep: '#552929', text: '#552929' },
       ink:    { strong: '#22252a', body: '#33363b', mid: '#4a4d53',
                 soft: '#5a5e65', muted: '#6b7078', dim: '#8a8f98', faint: '#a6abb3' },
       surface:{ DEFAULT: '#ffffff', grey: '#f4f5f7', tint: '#f7f8fa', alt: '#fafbfc' },
@@ -30,9 +30,9 @@ theme: {
     },
     fontFamily: { display: ['Archivo', 'sans-serif'], sans: ['Manrope', 'sans-serif'] },
     backgroundImage: {
-      'grad-bg':   'linear-gradient(115deg,#01017b 0%,#0a0a8f 45%,#8c0a19 82%,#e50d22 100%)',
-      'grad-hero': 'linear-gradient(115deg,#01017b 0%,#0a0a8f 42%,#8c0a19 80%,#e50d22 100%)',
-      'grad-text': 'linear-gradient(100deg,#01017b 0%,#0a0a8f 45%,#c00c1e 88%,#e50d22 100%)',
+      'grad-bg':   'linear-gradient(115deg,#2f3347 0%,#343a52 45%,#552929 82%,#552929 100%)',
+      'grad-hero': 'linear-gradient(115deg,#2f3347 0%,#343a52 42%,#552929 80%,#552929 100%)',
+      'grad-text': 'linear-gradient(100deg,#2f3347 0%,#343a52 45%,#552929 88%,#552929 100%)',
     },
     screens: { md: '641px', lg: '901px' },   // the design has exactly two breakpoints
   }
@@ -134,7 +134,7 @@ Content rules
 - Clicking a year pill scrolls to that season **and** opens it; the active pill takes the gradient fill.
 - Expanded season = **single full-width text column**, no fixed height, no forced truncation (a "read more" affordance may collapse very long texts but full expansion must always be reachable).
 - Photos below the text in a **horizontally sliding masonry** (§3 PhotoSlider): variable tile widths, 0 to 22+ photos, captions visible under each photo (never hover-only). A season with 0 photos renders text only — **no empty gallery placeholder**. 14 of 32 seasons have photos; 18 are text-only.
-- Labels *"Fotografie della stagione"* and *"Trascina o usa le frecce"* are **blue** `#01017b`.
+- Labels *"Fotografie della stagione"* and *"Trascina o usa le frecce"* are **gray** `#2f3347`.
 
 Known dead code: the logic class still carries `state.variant = 'A'` and an unused variant-B branch (`.st-photocol`, sticky 60/40 text+photo column). Layout A was chosen; **drop the variant switch and the B branch entirely** in the rebuild.
 
