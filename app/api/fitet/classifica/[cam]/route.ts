@@ -19,16 +19,17 @@ function decodeFitetHtml(buffer: ArrayBuffer): string {
     .replace(/^\uFEFF/, "");
 }
 
-export async function GET(request: Request) {
-  const cam = new URL(request.url).searchParams.get("CAM");
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ cam: string }> },
+) {
+  const { cam } = await context.params;
   if (!cam || !/^\d+$/.test(cam)) {
     return NextResponse.json({ error: "CAM non valido" }, { status: 400 });
   }
 
   const upstream = `${FITET_CAMPIONATI_BASE}classifica_squadre.php?CAM=${cam}`;
-  const res = await fetch(upstream, {
-    next: { revalidate: 300 },
-  });
+  const res = await fetch(upstream, { cache: "no-store" });
 
   if (!res.ok) {
     return NextResponse.json(
@@ -59,7 +60,11 @@ export async function GET(request: Request) {
   return new NextResponse(html, {
     headers: {
       "Content-Type": "text/html; charset=windows-1252",
-      "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+      // Il CDN di Netlify, con Next, ignora i parametri diversi da quelli interni.
+      // L'id del girone è nel percorso, così ogni classifica resta distinta.
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Netlify-CDN-Cache-Control":
+        "public, durable, s-maxage=300, stale-while-revalidate=600",
     },
   });
 }

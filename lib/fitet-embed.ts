@@ -2,7 +2,7 @@ const FITET_CAMPIONATI_BASE =
   "https://portale.fitet.org/risultati/campionati/";
 
 export function fitetStandingsEmbedUrl(camId: number) {
-  return `/api/fitet/classifica?CAM=${camId}`;
+  return `/api/fitet/classifica/${camId}`;
 }
 
 export function fitetStandingsDirectUrl(camId: number) {
