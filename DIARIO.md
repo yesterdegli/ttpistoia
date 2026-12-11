@@ -420,7 +420,7 @@ Motivo: su telefono `object-cover` tagliava troppo ai lati con banda troppo alta
 ### Prodotto / tech
 - [ ] Paginazione `/news` (visuale only) — collegare o rimuovere.
 - [x] SEO meta, Open Graph, robots, sitemap (gated da env).
-- [ ] Dominio custom `www.ttpistoia.it` + env produzione (`ALLOW_INDEX=true`).
+- [ ] Dominio custom `ttpistoia.it` (senza www) + env produzione (`ALLOW_INDEX=true`).
 - [ ] Analytics (non in scope design originale).
 - [ ] Eventuale rifinitura hero mobile (vedi §3).
 - [x] Fix menu canvas iOS Safari (portal + CSS); verificato in emulazione e in dev locale.
@@ -531,7 +531,7 @@ HANDOFF.md · STYLEGUIDE.md · DIARIO.md
 
 ## 8. Note per la prossima sessione
 
-1. **Go-live Netlify:** dominio `www.ttpistoia.it`, aggiornare env (`SITE_URL` + `ALLOW_INDEX=true`), verificare video e asset su deploy remoto.
+1. **Go-live Netlify:** dominio `https://ttpistoia.it` (senza www), env `SITE_URL` + `ALLOW_INDEX=true`, verificare video e asset sul deploy.
 2. **Contenuti:** news reali, completare roster D3, quinto giocatore D1/A, testi stagioni mancanti.
 3. **Home CTA/orari:** allineare copy «prova gratuita» (ancora mar/gio) con orari Pistoia mar/gio/ven se confermato dal club.
 4. **Giocatori:** foto quando disponibili.

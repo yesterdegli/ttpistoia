@@ -8,31 +8,31 @@
   NPM_CONFIG_PRODUCTION = "false"
   #
   # SEO / go-live su ttpistoia.it (impostare in Netlify → Environment variables → Production):
-  #   NEXT_PUBLIC_SITE_URL = https://www.ttpistoia.it
+  #   NEXT_PUBLIC_SITE_URL = https://ttpistoia.it
   #   NEXT_PUBLIC_ALLOW_INDEX = false   ← fino al puntamento DNS
   #   NEXT_PUBLIC_ALLOW_INDEX = true    ← il giorno del cutover (poi redeploy)
   #
-  # Dopo il cutover: Search Console → inviare https://www.ttpistoia.it/sitemap.xml
+  # Dopo il cutover: Search Console → inviare https://ttpistoia.it/sitemap.xml
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-# Canonical host (www + HTTPS)
+# Indirizzo principale: https://ttpistoia.it (primary domain su Netlify, senza www)
 [[redirects]]
   from = "http://ttpistoia.it/*"
-  to = "https://www.ttpistoia.it/:splat"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://ttpistoia.it/*"
-  to = "https://www.ttpistoia.it/:splat"
+  to = "https://ttpistoia.it/:splat"
   status = 301
   force = true
 
 [[redirects]]
   from = "http://www.ttpistoia.it/*"
-  to = "https://www.ttpistoia.it/:splat"
+  to = "https://ttpistoia.it/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.ttpistoia.it/*"
+  to = "https://ttpistoia.it/:splat"
   status = 301
   force = true
 
